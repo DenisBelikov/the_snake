@@ -5,7 +5,8 @@ import sys
 
 import pygame
 
-pygame.init()
+pygame.display.init()
+#  pygame.init()
 
 # Размеры экрана
 SCREEN_WIDTH, SCREEN_HEIGHT = 640, 480
@@ -72,31 +73,37 @@ class GameObject:
 
 
 class Apple(GameObject):
-    """Класс для представления яблока на игровом поле"""
+    """Класс яблока. Наследуется от GameObject."""
 
     def __init__(self, occupied_positions=None, color=APPLE_COLOR):
-        """Инициализация яблока и установка его в случайную позицию"""
+        """Инициализация яблока и случайной позиции."""
         super().__init__(body_color=color)
         if occupied_positions is None:
             occupied_positions = []
         self.randomize_position(occupied_positions)
 
     def randomize_position(self, occupied_positions):
-        """Установка позиции яблока вне занятых клеток"""
-        while True:
-            # Генерация новой случайной позиции
-            new_position = (
-                randint(0, GRID_WIDTH - 1) * GRID_SIZE,
-                randint(0, GRID_HEIGHT - 1) * GRID_SIZE
-            )
-            if new_position not in occupied_positions:
-                # Проверка что данная позиция не занята
-                self.position = new_position
-                break
+        """
+        TODO 2. Поместить яблоко в случайную клетку,
+        которая НЕ занята (`occupied_positions`).
+
+        Требования:
+          * координата по x: randint(0, GRID_WIDTH - 1) * GRID_SIZE;
+          * координата по y: randint(0, GRID_HEIGHT - 1) * GRID_SIZE;
+          * повторять генерацию (while), пока позиция занята.
+
+        Бонус: можно принимать `occupied_positions` как set и
+        проверять `new_position not in occupied_set` — O(1) вместо O(n).
+        """
+        raise NotImplementedError
 
     def draw(self):
-        """Отрисовка яблока на экране"""
-        self.draw_rect(self.position)
+        """
+        TODO 3. Переопределите отрисовку — вызовите self.draw_rect(self.position).
+
+        Это пример ПОЛИМОРФИЗМА: интерфейс draw() общий, поведение — своё.
+        """
+        raise NotImplementedError
 
 
 class Snake(GameObject):
@@ -162,15 +169,18 @@ class Snake(GameObject):
 
 
 def handle_keys(snake):
-    """Обработка нажатий клавиш"""
-    for event in pygame.event.get():
-        if event.type == pygame.QUIT:
-            pygame.quit()
-            sys.exit()
-        elif event.type == pygame.KEYDOWN:
-            # Меняем направление змейки в зависимости от нажатой клавиши
-            new_direction = DIRECTION_MAP.get(event.key, snake.direction)
-            snake.update_direction(new_direction)
+    """
+    TODO 9. Обработать события pygame.
+
+    Требования:
+      * пройти циклом for по pygame.event.get();
+      * при pygame.QUIT — корректно выйти (pygame.quit(); sys.exit());
+      * при pygame.KEYDOWN — взять направление из DIRECTION_MAP
+        (по умолчанию оставить текущее) и вызвать snake.update_direction(...).
+
+    Подсказка: DIRECTION_MAP.get(event.key, snake.direction).
+    """
+    raise NotImplementedError
 
 
 def main():
